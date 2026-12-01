@@ -221,6 +221,78 @@ bool loadPasswords(vector<Password>& passwords)
     return true;
 }
 
+// ---PASSWORD STRENGTH CHECKER---
+
+void checkPassword(string password)
+{
+    int score = 0;
+
+    bool uppercase = false;
+    bool lowercase = false;
+    bool number = false;
+    bool special = false;
+
+    for (int i = 0; i < password.size(); i = i + 1)
+    {
+        if (password[i] >= 'A' && password[i] <= 'Z')
+        {
+            uppercase = true;
+        }
+        else if (password[i] >= 'a' && password[i] <= 'z')
+        {
+            lowercase = true;
+        }
+        else if (password[i] >= '0' && password[i] <= '9')
+        {
+            number = true;
+        }
+        else if (password[i] != ' ')
+        {
+            special = true;
+        }
+    }
+
+    if (password.size() >= 12)
+    {
+        score = score + 1;
+    }
+
+    if (uppercase == true)
+    {
+        score = score + 1;
+    }
+
+    if (lowercase == true)
+    {
+        score = score + 1;
+    }
+
+    if (number == true)
+    {
+        score = score + 1;
+    }
+
+    if (special == true)
+    {
+        score = score + 1;
+    }
+
+    cout << "Password score: " << score << "/5" << endl;
+
+    if (score <= 2 || password.size() < 8)
+    {
+        cout << "Weak password!" << endl;
+    }
+    else if (score <= 4)
+    {
+        cout << "Medium password!" << endl;
+    }
+    else
+    {
+        cout << "Strong password!" << endl;
+    }
+}
+
 // ---MAIN---
 
 int main()
@@ -255,7 +327,7 @@ int main()
 
     do
     {
-        cout << "\n==============================" << endl;
+        cout << "\n============================" << endl;
         cout << "          MAIN MENU" << endl;
         cout << "==============================" << endl;
         cout << "1 - Add password" << endl;
@@ -263,6 +335,7 @@ int main()
         cout << "3 - Search password" << endl;
         cout << "4 - Edit password" << endl;
         cout << "5 - Delete password" << endl;
+        cout << "6 - Check password strength" << endl;
         cout << "0 - Exit" << endl;
         cout << "==============================" << endl;
 
@@ -506,6 +579,27 @@ int main()
                 }
             }
         }
+
+// ---CHECK PASSWORD STRENGTH---
+
+else if (option == "6")
+{
+    cout << "Enter password: ";
+
+    if (!getline(cin, p.password))
+    {
+        return 0;
+    }
+
+    if (p.password == "")
+    {
+        cout << "Password cannot be empty!" << endl;
+    }
+    else
+    {
+        checkPassword(p.password);
+    }
+}
 
         // ---EXIT---
 
